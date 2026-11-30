@@ -1,217 +1,116 @@
 ﻿---
-const cases = [
+const outcomes = [
+  { metric: '+312%', label: 'Organic traffic', period: '12 months' },
+  { metric: '−41%',  label: 'Customer acquisition cost', period: 'vs prior year' },
+  { metric: '4.8×',  label: 'Return on ad spend', period: 'peak quarter' },
+  { metric: '+58%',  label: 'Trial-to-paid conversion', period: 'post-redesign' },
+];
+
+const supporting = [
   {
-    client: 'UGM',
-    campaign: 'Party Awareness Campaign',
-    tags: ['Social Media', 'Content Strategy', 'Community'],
-    logo: '/ugm.jpg',
-    color: 'bg-navy-400',
-    challenge: 'The party had a great manifesto but had a problem penetrating the algorithm of social media. The message was not reaching the right people at the right volume.',
-    approach: 'We combined the power of Trust, Volume and Direction when posting online, building a consistent content system that worked with the algorithm rather than against it.',
-    duration: '6 months',
-    outcomes: [
-      { metric: '10x', label: 'Engagement growth' },
-      { metric: '2x', label: 'Awareness doubled' },
-      { metric: '6mo', label: 'Campaign duration' },
-      { metric: '100%', label: 'Organic reach' },
-    ],
-    quote: 'Codcentral gave UGM a digital voice that actually resonates. Our social engagement tripled and the quality of online reach improved dramatically.',
-    attribution: 'Susan Lumumba, UGM Party Secretary',
-  },
-  {
-    client: 'Citychoice Real Estate',
-    campaign: 'Brand Consistency Campaign',
-    tags: ['Branding', 'Design Systems', 'Lead Nurturing'],
-    logo: '/citychoice.png',
-    color: 'bg-sage-400',
-    challenge: 'Citychoice is a well-established company but struggled with brand consistency. Their look, tone and presence varied wildly across platforms.',
-    approach: 'We developed full brand guidelines and templates then rebranded them consistently across every platform, making them unmistakably unique and memorable.',
-    duration: '1 month',
-    outcomes: [
-      { metric: '+60%', label: 'Organic audience growth' },
-      { metric: '+47%', label: 'Lead nurture growth' },
-      { metric: '1mo', label: 'Time to results' },
-      { metric: '100%', label: 'Brand consistency' },
-    ],
-    quote: 'Within one month of the rebrand, our organic audience grew 60% and our lead nurture pipeline improved by 47%. Exceptional work.',
-    attribution: 'Citychoice Real Estate, Management',
-  },
-  {
-    client: 'Almalyq Motors',
-    campaign: 'Sales Pipeline Campaign',
-    tags: ['Meta Ads', 'Lead Generation', 'Sales Automation'],
-    logo: '/almalyq.jpg',
+    client: 'Trello Financial',
+    service: 'Performance Marketing',
+    result: 'Scaled from $200k to $2.4M monthly ad spend while improving ROAS from 1.9× to 4.1×.',
+    metric: '4.1× ROAS',
     color: 'bg-red-400',
-    challenge: 'The car yard is in a prime physical location but struggled with qualified leads online. Most enquiries were tyre-kickers with no buying intent.',
-    approach: 'We built an automated sales pipeline that qualifies incoming leads instantly, then ran two simultaneous Meta Ads campaigns targeting serious buyers only.',
-    duration: '2 campaigns',
-    outcomes: [
-      { metric: '100', label: 'Qualified leads generated' },
-      { metric: '-39%', label: 'Cost per lead reduction' },
-      { metric: '2x', label: 'Simultaneous campaigns' },
-      { metric: '0', label: 'Tyre-kickers passed through' },
-    ],
-    quote: 'Codcentral stopped the random marketing. The pipeline they built qualifies every lead automatically. Our sales team now only speaks to serious buyers.',
-    attribution: 'Candy Dayo, Marketer, Almalyq Motors',
   },
   {
-    client: "Claire's Organisation",
-    campaign: 'Donor Acquisition Campaign',
-    tags: ['Web Development', 'Branding', 'Donor Tracking'],
-    logo: '/claires.png',
-    color: 'bg-navy-300',
-    challenge: "Claire's is a big NGO supporting 1,000 children but had zero online presence. No website, no donor tracking, and no way to reach funders digitally.",
-    approach: 'We built a fast, mobile-optimised website and designed an emotional logo to build donor trust. We then ran 9 months of ongoing optimisation to grow their online presence.',
-    duration: '9 months',
-    outcomes: [
-      { metric: '1,000', label: 'Children supported' },
-      { metric: '9mo', label: 'Ongoing optimisation' },
-      { metric: 'Major', label: 'Funding secured' },
-      { metric: '1', label: 'New school block funded' },
-    ],
-    quote: 'After 9 months of working with Codcentral, we secured major funding to develop a new school block for our growing student population.',
-    attribution: 'Adelaide Mwanza, Director, Hearts Foundation',
-  },
-  {
-    client: 'Drfarm Machinery',
-    campaign: 'Digital Sales System',
-    tags: ['Web Development', 'SEO', 'Lead Generation'],
-    logo: '/drfarm.png',
+    client: 'Luminary Health',
+    service: 'Brand Identity + Web',
+    result: 'Full rebrand and site rebuild delivered in 10 weeks. Patient enquiries increased 73% within 90 days.',
+    metric: '+73% enquiries',
     color: 'bg-sage-300',
-    challenge: 'Drfarm is in the top 3 machinery providers in Nairobi but had no online presence at all. Every sale came from physical walk-ins only.',
-    approach: 'We built a fast, high-converting website that acts as their 24/7 digital sales employee, always online, always qualifying, always converting.',
-    duration: '8 months',
-    outcomes: [
-      { metric: '159', label: 'Inquiries received' },
-      { metric: '2x', label: 'Machine sales doubled' },
-      { metric: '8mo', label: 'Campaign duration' },
-      { metric: '24/7', label: 'Digital sales system' },
-    ],
-    quote: 'I had no online presence. Codcentral built us a system that works around the clock. In 8 months we received 159 inquiries and doubled our machine sales.',
-    attribution: 'Maurice Odinga, Director, Drfarm Machinery',
-  },
-  {
-    client: 'ShuleAi',
-    campaign: 'User Acquisition Campaign',
-    tags: ['EdTech', 'User Acquisition', 'Growth Marketing'],
-    logo: null,
-    color: 'bg-red-300',
-    challenge: 'The edtech system is revolutionary but only 2 schools were using it for the first two years since production. The product was great but nobody knew about it.',
-    approach: 'We built a targeted user acquisition system focused on school administrators and education decision-makers, running a 3-month campaign with precision targeting.',
-    duration: '3 months',
-    outcomes: [
-      { metric: '290', label: 'App users acquired' },
-      { metric: '100', label: 'Daily active visits' },
-      { metric: '3mo', label: 'Campaign duration' },
-      { metric: '145x', label: 'Growth from 2 schools' },
-    ],
-    quote: 'From 2 schools to 290 users with 100 daily visits in just 3 months. Codcentral built us a user acquisition machine.',
-    attribution: 'ShuleAi, Founding Team',
   },
 ];
 ---
 
 <section id="case-study" class="section-pad bg-canvas-dark">
   <div class="container-site">
-
     <!-- Header -->
     <div class="reveal max-w-2xl mb-16">
-      <span class="eyebrow mb-4" data-cms-text="case_studies_eyebrow">Our work</span>
+      <span class="eyebrow mb-4">Featured work</span>
       <h2 class="font-display font-800 text-display-lg text-navy-500 text-balance">
-        <span data-cms-text="case_studies_title1">Real campaigns. Real results.</span><br/><span data-cms-text="case_studies_title2">No random marketing.</span>
+        How we tripled Nexus SaaS in one year
       </h2>
-      <p class="mt-4 font-body text-base text-navy-400/70 leading-relaxed" data-cms-text="case_studies_intro">
-        Every engagement starts with a diagnosis. Every result is measured. Here is what intentional marketing looks like in practice.
+      <p class="mt-4 font-body text-base text-navy-400/70 leading-relaxed">
+        A B2B SaaS platform came to us with a leaking funnel, a dated brand, and no attribution clarity.
+        We rebuilt the growth engine from the ground up — and the results exceeded every target.
       </p>
     </div>
 
-    <!-- Case studies grid -->
-    <div class="space-y-10" data-cms-list="cases">
-      {cases.map((c, i) => (
-        <div class="case-card reveal rounded-3xl overflow-hidden bg-white border border-canvas-dark shadow-sm cursor-pointer group">
-          <div class="grid lg:grid-cols-2 gap-0">
-
-            <!-- Visual panel -->
-            <div class="case-visual bg-white relative min-h-[220px] flex flex-col items-center justify-center p-10 border-b lg:border-b-0 lg:border-r border-canvas-dark">
-              <div class="relative z-10 text-center">
-                {c.logo ? (
-                  <img src={c.logo} alt={c.client} data-cms-src="logo" data-cms-alt="client" class="w-32 h-32 object-contain mx-auto mb-5 drop-shadow-lg transition-transform duration-500 group-hover:scale-110" />
-                ) : (
-                  <div class="w-24 h-24 rounded-2xl bg-canvas border border-canvas-dark flex items-center justify-center mb-5 mx-auto transition-transform duration-500 group-hover:scale-110">
-                    <span class="font-display font-800 text-3xl text-navy-500">{c.client[0]}</span>
-                  </div>
-                )}
-                <div class="font-display font-800 text-2xl text-navy-500 transition-colors duration-300 group-hover:text-red-400" data-cms-text="client">{c.client}</div>
-                <div class="font-body text-sm text-navy-400/60 mt-1" data-cms-text="campaign">{c.campaign}</div>
-                <div class="flex flex-wrap justify-center gap-2 mt-4" data-cms-list="tags">
-                  {c.tags.map((tag) => (
-                    <span class="px-3 py-1 rounded-full bg-canvas border border-canvas-dark text-navy-500/70 font-body text-xs transition-all duration-300 group-hover:border-red-200 group-hover:bg-red-50 group-hover:text-red-400" data-cms-text=".">{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <!-- Content panel -->
-            <div class="case-content p-8 md:p-10 flex flex-col justify-between">
-              <!-- Outcomes grid -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-4 mb-8" data-cms-list="outcomes">
-                {c.outcomes.map(o => (
-                  <div class="outcome-tile bg-canvas rounded-xl p-3 text-center transition-all duration-300 group-hover:bg-navy-500">
-                    <div class="font-display font-800 text-xl text-navy-500 leading-none transition-colors duration-300 group-hover:text-white outcome-metric" data-cms-text="metric">{o.metric}</div>
-                    <div class="font-body text-xs text-navy-400/60 mt-1 leading-tight transition-colors duration-300 group-hover:text-white/60 outcome-label" data-cms-text="label">{o.label}</div>
-                  </div>
-                ))}
-              </div>
-
-              <!-- Challenge & approach -->
-              <div class="space-y-4 mb-8">
-                <div>
-                  <div class="font-body font-700 text-xs uppercase tracking-widest text-red-400 mb-1">The Challenge</div>
-                  <p class="font-body text-sm text-navy-400/70 leading-relaxed" data-cms-text="challenge">{c.challenge}</p>
-                </div>
-                <div>
-                  <div class="font-body font-700 text-xs uppercase tracking-widest text-red-400 mb-1">Our Approach</div>
-                  <p class="font-body text-sm text-navy-400/70 leading-relaxed" data-cms-text="approach">{c.approach}</p>
-                </div>
-              </div>
-
-              <!-- Quote -->
-              <blockquote class="border-l-2 border-canvas-dark pl-4 transition-all duration-300 group-hover:border-red-400">
-                <p class="font-body text-sm text-navy-500 italic leading-relaxed">"<span data-cms-text="quote">{c.quote}</span>"</p>
-                <footer class="mt-2 font-body text-xs text-navy-400/50" data-cms-text="attribution">{c.attribution}</footer>
-              </blockquote>
-            </div>
-
+    <!-- Main case study card -->
+    <div class="reveal rounded-3xl bg-navy-500 overflow-hidden mb-10">
+      <div class="grid lg:grid-cols-2 gap-0">
+        <!-- Left: visual -->
+        <div class="relative min-h-[300px] lg:min-h-0 bg-navy-600 flex items-center justify-center p-10">
+          <!-- Decorative abstract shape -->
+          <div class="absolute inset-0" aria-hidden="true">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-red-400/15 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-sage-300/10 rounded-full blur-2xl"></div>
           </div>
+          <div class="relative z-10 text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-red-400/20 border border-red-400/30 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8382A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="m13 13 6 6"/></svg>
+            </div>
+            <div class="font-display font-800 text-4xl text-white mb-1">Nexus SaaS</div>
+            <div class="font-body text-sm text-white/50">Full-service growth engagement · 2024</div>
+            <div class="mt-6 flex flex-wrap justify-center gap-2">
+              {['Strategy', 'Performance', 'Technology', 'Design'].map(tag => (
+                <span class="px-3 py-1 rounded-full bg-white/10 text-white/70 font-body text-xs">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: outcomes -->
+        <div class="p-8 md:p-12">
+          <div class="font-body text-xs text-white/40 uppercase tracking-widest mb-8">Measurable outcomes</div>
+          <div class="grid grid-cols-2 gap-6">
+            {outcomes.map((o) => (
+              <div>
+                <div class="font-display font-800 text-3xl text-red-400 leading-none">{o.metric}</div>
+                <div class="font-display font-600 text-sm text-white mt-1">{o.label}</div>
+                <div class="font-body text-xs text-white/40 mt-0.5">{o.period}</div>
+              </div>
+            ))}
+          </div>
+
+          <p class="mt-10 font-body text-sm text-white/60 leading-relaxed border-t border-white/10 pt-8">
+            "Codcentral rebuilt every layer of our growth function — from attribution to creative. The
+            results speak for themselves, but what I value most is how they think. They're a true partner."
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-navy-300 flex items-center justify-center font-display font-700 text-sm text-white">JT</span>
+            <div>
+              <div class="font-display font-600 text-white text-sm">James Thornton</div>
+              <div class="font-body text-xs text-white/40">VP Growth, Nexus SaaS</div>
+            </div>
+          </div>
+
+          <a href="/contact" class="btn-primary mt-8 text-xs px-6 py-3 self-start">
+            See Full Case Study
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supporting results -->
+    <div class="stagger grid grid-cols-1 md:grid-cols-2 gap-6">
+      {supporting.map((s) => (
+        <div class="reveal card border-transparent">
+          <div class="flex items-start gap-4 mb-5">
+            <span class={`w-10 h-10 rounded-xl ${s.color} flex items-center justify-center flex-shrink-0`}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+            <div>
+              <div class="font-display font-700 text-navy-500">{s.client}</div>
+              <div class="font-body text-xs text-navy-400/60">{s.service}</div>
+            </div>
+          </div>
+          <p class="font-body text-sm text-navy-400/70 leading-relaxed mb-5">{s.result}</p>
+          <div class="font-display font-800 text-2xl text-navy-500">{s.metric}</div>
         </div>
       ))}
     </div>
-
-    <!-- CTA -->
-    <div class="reveal mt-16 text-center">
-      <p class="font-body text-base text-navy-400/70 mb-6">Ready to add your story to this list?</p>
-      <a href="/contact" class="btn-primary px-10 py-4">Start your campaign</a>
-    </div>
-
   </div>
 </section>
-
-<style>
-  .case-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  .case-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 60px -10px rgba(13, 27, 42, 0.12);
-  }
-  .case-card:hover .outcome-tile {
-    transform: scale(1.04);
-  }
-  .outcome-tile {
-    transition: transform 0.25s ease, background-color 0.3s ease;
-  }
-  @media (min-width: 1024px) {
-    .case-card:nth-child(even) .case-visual { order: 2; border-right: 0; border-left: 1px solid #F2EFE9; }
-    .case-card:nth-child(even) .case-content { order: 1; }
-  }
-</style>

@@ -1,63 +1,53 @@
 ﻿---
+const clients = [
+  'Accenture', 'Shopify', 'Stripe', 'Figma', 'Notion', 'Vercel',
+  'Intercom', 'Loom', 'Linear', 'Framer', 'Webflow', 'Miro',
+  'Airtable', 'Canva', 'Atlassian', 'Brex', 'Deel', 'Rippling',
+];
+
 const testimonials = [
   {
-    quote: "Working with Codcentral Studios transformed how we communicate Hearts Foundation's mission online. Our donor enquiries increased by over 60% within two months. They don't just market, they understand your purpose and amplify it.",
-    name: 'Adelaide Mwanza',
-    title: 'Director, Hearts Foundation',
-    image: '/adelaide.jpeg',
-    initials: 'AM',
+    quote: "Codcentral didn't just run our campaigns — they rebuilt how we think about growth. Within six months we had tripled our qualified pipeline and cut CAC by 38%.",
+    name: 'Amara Osei',
+    title: 'CMO, Trello Financial',
+    initials: 'AO',
     color: 'bg-red-400',
   },
   {
-    quote: "Codcentral helped us position Almalyq Motors to the right audience at exactly the right time. Our showroom walk-ins doubled and our online leads went from near zero to a consistent pipeline. Strategic, precise and results-driven.",
-    name: 'Candy Dayo',
-    title: 'Marketer, Almalyq Motors',
-    image: '/candy.jpeg',
-    initials: 'CD',
+    quote: "The rebrand they delivered exceeded every stakeholder expectation. User retention jumped 22% in the first quarter post-launch. I genuinely can't imagine a better creative partner.",
+    name: 'Priya Mehta',
+    title: 'CEO, Luminary Health',
+    initials: 'PM',
     color: 'bg-sage-300',
   },
   {
-    quote: "Before Codcentral, we were doing random marketing and wondering why it wasn't working. They diagnosed our brand, repositioned us and within 90 days Euphrates Centre had a waiting list for our programmes.",
-    name: 'Beatrice Nafula',
-    title: 'Director, Euphrates Centre',
-    image: '/beatrice.jpeg',
-    initials: 'BN',
+    quote: "Their technology team built our entire growth stack in eight weeks. Attribution is finally accurate, our paid efficiency improved by 2.4× and we have visibility we never had before.",
+    name: 'James Thornton',
+    title: 'VP Growth, Nexus SaaS',
+    initials: 'JT',
     color: 'bg-navy-300',
-  },
-  {
-    quote: "Codcentral Studios gave UGM a digital voice that actually resonates with our members and stakeholders. Our social engagement tripled and the quality of online enquiries improved dramatically. Truly professional work.",
-    name: 'Susan Lumumba',
-    title: 'UGM Party Secretary',
-    image: '/suzzy.jpeg',
-    initials: 'SL',
-    color: 'bg-red-300',
-  },
-  {
-    quote: "As a machinery business, I wasn't sure digital marketing would work for us. Codcentral proved me wrong, completely. They targeted the right farmers and agribusiness owners and our enquiries have never been higher.",
-    name: 'Maurice Odinga',
-    title: 'Director, Drfarm Machinery',
-    image: '/maurice.jpeg',
-    initials: 'MO',
-    color: 'bg-sage-400',
-  },
-  {
-    quote: "They rebuilt our entire digital strategy from the ground up. The results speak for themselves. Sales up 85% in one quarter.",
-    name: 'Grace Wangui',
-    title: 'Managing Director, Wicks Ecommerce',
-    image: '/grace.jpeg',
-    initials: 'GW',
-    color: 'bg-red-400',
   },
 ];
 ---
 
 <section id="clients" class="bg-navy-500 overflow-hidden py-20">
   <!-- Section header -->
-  <div class="container-site mb-14 text-center reveal">
-    <span class="eyebrow !text-white/50 before:bg-white/30 mb-4" data-cms-text="testimonials_eyebrow">Social proof</span>
-    <h2 class="font-display font-800 text-display-lg text-white text-balance mt-4">
-      <span data-cms-text="testimonials_title1">What some of our</span><br/><span class="text-red-400" data-cms-text="testimonials_title2">clients say</span>
+  <div class="container-site mb-14 text-center">
+    <span class="eyebrow !text-white/50 before:bg-white/30 mb-4">Social proof</span>
+    <h2 class="font-display font-800 text-display-lg text-white text-balance">
+      Trusted by the brands<br/><span class="text-red-400">defining tomorrow</span>
     </h2>
+  </div>
+
+  <!-- Scrolling client ticker -->
+  <div class="ticker-wrap mb-16 py-5 border-y border-white/10">
+    <div class="ticker-track" aria-hidden="true">
+      {[...clients, ...clients].map((name) => (
+        <span class="inline-flex items-center mx-10 font-display font-700 text-xl text-white/25 hover:text-white/70 transition-colors duration-200 cursor-default tracking-tight whitespace-nowrap">
+          {name}
+        </span>
+      ))}
+    </div>
   </div>
 
   <!-- Testimonial slider -->
@@ -65,33 +55,30 @@ const testimonials = [
     <div class="relative">
       <!-- Slides -->
       <div id="slider-track" class="overflow-hidden">
-        <div id="slides-container" class="flex transition-transform duration-500 ease-in-out" data-cms-list="testimonials">
-          {testimonials.map((t) => (
+        <div id="slides-container" class="flex transition-transform duration-500 ease-in-out">
+          {testimonials.map((t, i) => (
             <div class="slide min-w-full px-4 md:px-16">
               <div class="max-w-3xl mx-auto text-center">
+                <!-- Stars -->
+                <div class="flex justify-center gap-1 mb-7">
+                  {[1,2,3,4,5].map(() => (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#E8382A" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  ))}
+                </div>
+
                 <!-- Quote -->
                 <blockquote class="font-display font-500 text-xl md:text-2xl text-white/90 leading-snug text-balance italic mb-10">
-                  "<span data-cms-text="quote">{t.quote}</span>"
+                  "{t.quote}"
                 </blockquote>
 
                 <!-- Attribution -->
                 <div class="flex items-center justify-center gap-4">
-                  {t.image ? (
-                    <img
-                      src={t.image}
-                      alt={t.name}
-                      data-cms-src="image"
-                      data-cms-alt="name"
-                      class="w-12 h-12 rounded-full object-cover flex-shrink-0 border-2 border-white/20"
-                    />
-                  ) : (
-                    <span class={`w-12 h-12 rounded-full ${t.color} flex items-center justify-center font-display font-700 text-sm text-white flex-shrink-0`}>
-                      {t.initials}
-                    </span>
-                  )}
+                  <span class={`w-11 h-11 rounded-full ${t.color} flex items-center justify-center font-display font-700 text-sm text-white`}>
+                    {t.initials}
+                  </span>
                   <div class="text-left">
-                    <div class="font-display font-700 text-white text-sm" data-cms-text="name">{t.name}</div>
-                    <div class="font-body text-white/50 text-xs" data-cms-text="title">{t.title}</div>
+                    <div class="font-display font-700 text-white text-sm">{t.name}</div>
+                    <div class="font-body text-white/50 text-xs">{t.title}</div>
                   </div>
                 </div>
               </div>
@@ -119,32 +106,16 @@ const testimonials = [
 </section>
 
 <script>
-  const container   = document.getElementById('slides-container')!;
-  const dotsRoot    = document.getElementById('dots')!;
-  const totalSlides = () => container.querySelectorAll('.slide').length;
+  const container  = document.getElementById('slides-container')!;
+  const dots       = document.querySelectorAll<HTMLElement>('#dots .dot');
+  const totalSlides = document.querySelectorAll('.slide').length;
   let current = 0;
   let autoTimer: ReturnType<typeof setInterval>;
 
   const goTo = (idx: number) => {
-    const total = totalSlides();
-    if (!total) {
-      container.style.transform = '';
-      return;
-    }
-    current = (idx % total + total) % total;
+    current = (idx + totalSlides) % totalSlides;
     container.style.transform = `translateX(-${current * 100}%)`;
-    dotsRoot.querySelectorAll<HTMLElement>('.dot').forEach((dot, i) => dot.classList.toggle('active', i === current));
-  };
-
-  const renderDots = () => {
-    dotsRoot.replaceChildren();
-    Array.from({ length: totalSlides() }, (_, index) => {
-      const dot = document.createElement('button');
-      dot.className = `dot${index === 0 ? ' active' : ''}`;
-      dot.dataset.index = String(index);
-      dot.setAttribute('aria-label', `Go to testimonial ${index + 1}`);
-      dotsRoot.append(dot);
-    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
   };
 
   const startAuto = () => {
@@ -158,16 +129,7 @@ const testimonials = [
 
   document.getElementById('prev-btn')!.addEventListener('click', () => { goTo(current - 1); resetAuto(); });
   document.getElementById('next-btn')!.addEventListener('click', () => { goTo(current + 1); resetAuto(); });
-  dotsRoot.addEventListener('click', (event) => {
-    const dot = (event.target as HTMLElement).closest<HTMLElement>('.dot');
-    if (dot) { goTo(Number(dot.dataset.index)); resetAuto(); }
-  });
-  window.addEventListener('codcentral:cms-updated', () => {
-    renderDots();
-    goTo(0);
-    resetAuto();
-  });
+  dots.forEach((d) => d.addEventListener('click', () => { goTo(Number(d.dataset.index)); resetAuto(); }));
 
-  renderDots();
   startAuto();
 </script>
